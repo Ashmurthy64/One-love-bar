@@ -69,7 +69,7 @@ const G = {
 const DAYFMT = (b) => new Date(b.day + "T12:00:00Z").toLocaleDateString(G[b.lang] ? b.lang : "en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 const GUESTS = { en: (n) => n === 1 ? "1 guest" : n + " guests", es: (n) => n === 1 ? "1 persona" : n + " personas", fr: (n) => n === 1 ? "1 personne" : n + " personnes" };
 const NEXT = { pending:["confirmed","declined"], confirmed:["arrived","no_show","cancelled"], arrived:["confirmed"], no_show:["confirmed"], declined:["confirmed"], cancelled:["confirmed"] };
-let tok = null, rows = [], turn = 0, shown = null;
+let tok = null, rows = [], turn = 0, shown = null, formId = crypto.randomUUID();
 try { tok = sessionStorage.getItem("ol_staff"); } catch (e) {}
 const auth = () => ({ headers: { Authorization: "Bearer " + tok } });
 const say = (t) => { $("msg").textContent = t; $("msg").hidden = !t; };
@@ -120,11 +120,12 @@ $("login").onsubmit = async (e) => {
 $("add").onsubmit = async (e) => {
   e.preventDefault();
   $("addGo").disabled = true;
-  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value, once: crypto.randomUUID() });
+  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value, once: formId });
   $("addGo").disabled = false;
   if (!r) return;
-  say(r.ok ? "" : T.cantSave); if (r.ok) { $("add").reset(); load(); }
+  say(r.ok ? "" : T.cantSave); if (r.ok) { $("add").reset(); formId = crypto.randomUUID(); load(); }
 };
+$("add").oninput = () => { formId = crypto.randomUUID(); };   // same form resent after a lost reply = same booking
 $("out").onclick = () => { tok = null; rows = []; shown = null; turn++; try { sessionStorage.removeItem("ol_staff"); } catch (e) {} draw(); view(); };
 $("day").value = barToday(); $("day").onchange = load;
 $("prev").onclick = () => { $("day").value = plusDays($("day").value, -1); load(); };
