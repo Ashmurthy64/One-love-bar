@@ -53,11 +53,11 @@
 <script src="assets/guest.js"></script>
 <script>
 const D = {
- en:{title:"Bookings",login:"Log in",user:"User",pass:"Password",add:"Add a phone or walk-in booking",time:"Time",party:"Guests",name:"Name",phoneOpt:"Phone (optional)",notes:"Note",save:"Add booking",logout:"Log out",none:"No bookings this day.",sum:(b,g,p)=>`${b} bookings, ${g} guests`+(p?`, ${p} waiting for your OK`:""),cantSave:"Couldn't save that. Check the fields and try again.",badLogin:"Wrong user or password.",offline:"Couldn't connect. Try again.",tell:"Message guest",f:{over_cap:"This goes over the hourly guest limit. Save it anyway?",closed_day:"The bar is closed that day. Save it anyway?",outside_hours:"That time is outside booking hours. Save it anyway?"},noCC:"No country code, so WhatsApp can't open. Call or check the number.",glang:"Guest's language",
+ en:{title:"Bookings",login:"Log in",user:"User",pass:"Password",add:"Add a phone or walk-in booking",time:"Time",party:"Guests",name:"Name",phoneOpt:"Phone (optional)",notes:"Note",save:"Add booking",logout:"Log out",none:"No bookings this day.",sum:(b,g,p)=>`${b} bookings, ${g} guests`+(p?`, ${p} waiting for your OK`:""),cantSave:"Couldn't save that. Check the fields and try again.",wait15:"Too many wrong passwords. Wait 15 minutes.",anyway:"Save it anyway?",badLogin:"Wrong user or password.",offline:"Couldn't connect. Try again.",tell:"Message guest",f:{over_cap:"This goes over the hourly guest limit.",closed_day:"The bar is closed that day.",outside_hours:"That time is outside booking hours."},noCC:"No country code, so WhatsApp can't open. Call or check the number.",glang:"Guest's language",
   s:{confirmed:"Confirmed",pending:"Needs your OK",declined:"Declined",cancelled:"Cancelled",arrived:"Arrived",no_show:"No-show"},a:{confirmed:"Confirm",declined:"Decline",cancelled:"Cancel",arrived:"Arrived",no_show:"No-show"}},
- es:{title:"Reservas",login:"Entrar",user:"Usuario",pass:"Contraseña",add:"Añadir reserva por teléfono o en persona",time:"Hora",party:"Personas",name:"Nombre",phoneOpt:"Teléfono (opcional)",notes:"Nota",save:"Añadir reserva",logout:"Salir",none:"No hay reservas este día.",sum:(b,g,p)=>`${b} reservas, ${g} personas`+(p?`, ${p} por aprobar`:""),cantSave:"No se pudo guardar. Revisa los campos e intenta de nuevo.",badLogin:"Usuario o contraseña incorrectos.",offline:"No hay conexión. Intenta de nuevo.",tell:"Escribir al cliente",f:{over_cap:"Esto supera el límite de personas por hora. ¿Guardar de todos modos?",closed_day:"El bar está cerrado ese día. ¿Guardar de todos modos?",outside_hours:"Esa hora está fuera del horario de reservas. ¿Guardar de todos modos?"},noCC:"Falta el código de país y WhatsApp no puede abrirse. Llama o revisa el número.",glang:"Idioma del cliente",
+ es:{title:"Reservas",login:"Entrar",user:"Usuario",pass:"Contraseña",add:"Añadir reserva por teléfono o en persona",time:"Hora",party:"Personas",name:"Nombre",phoneOpt:"Teléfono (opcional)",notes:"Nota",save:"Añadir reserva",logout:"Salir",none:"No hay reservas este día.",sum:(b,g,p)=>`${b} reservas, ${g} personas`+(p?`, ${p} por aprobar`:""),cantSave:"No se pudo guardar. Revisa los campos e intenta de nuevo.",wait15:"Demasiadas contraseñas incorrectas. Espera 15 minutos.",anyway:"¿Guardar de todos modos?",badLogin:"Usuario o contraseña incorrectos.",offline:"No hay conexión. Intenta de nuevo.",tell:"Escribir al cliente",f:{over_cap:"Esto supera el límite de personas por hora.",closed_day:"El bar está cerrado ese día.",outside_hours:"Esa hora está fuera del horario de reservas."},noCC:"Falta el código de país y WhatsApp no puede abrirse. Llama o revisa el número.",glang:"Idioma del cliente",
   s:{confirmed:"Confirmada",pending:"Por aprobar",declined:"Rechazada",cancelled:"Cancelada",arrived:"Llegó",no_show:"No vino"},a:{confirmed:"Confirmar",declined:"Rechazar",cancelled:"Cancelar",arrived:"Llegó",no_show:"No vino"}},
- fr:{title:"Réservations",login:"Connexion",user:"Utilisateur",pass:"Mot de passe",add:"Ajouter une réservation par téléphone ou sur place",time:"Heure",party:"Personnes",name:"Nom",phoneOpt:"Téléphone (facultatif)",notes:"Note",save:"Ajouter",logout:"Déconnexion",none:"Aucune réservation ce jour.",sum:(b,g,p)=>`${b} réservations, ${g} personnes`+(p?`, ${p} à valider`:""),cantSave:"Impossible d'enregistrer. Vérifiez les champs et réessayez.",badLogin:"Utilisateur ou mot de passe incorrect.",offline:"Pas de connexion. Réessayez.",tell:"Écrire au client",f:{over_cap:"Cela dépasse la limite de personnes par heure. Enregistrer quand même ?",closed_day:"Le bar est fermé ce jour-là. Enregistrer quand même ?",outside_hours:"Cette heure est hors des horaires de réservation. Enregistrer quand même ?"},noCC:"Il manque l'indicatif du pays, WhatsApp ne peut pas s'ouvrir. Appelez ou vérifiez le numéro.",glang:"Langue du client",
+ fr:{title:"Réservations",login:"Connexion",user:"Utilisateur",pass:"Mot de passe",add:"Ajouter une réservation par téléphone ou sur place",time:"Heure",party:"Personnes",name:"Nom",phoneOpt:"Téléphone (facultatif)",notes:"Note",save:"Ajouter",logout:"Déconnexion",none:"Aucune réservation ce jour.",sum:(b,g,p)=>`${b} réservations, ${g} personnes`+(p?`, ${p} à valider`:""),cantSave:"Impossible d'enregistrer. Vérifiez les champs et réessayez.",wait15:"Trop de mots de passe incorrects. Attendez 15 minutes.",anyway:"Enregistrer quand même ?",badLogin:"Utilisateur ou mot de passe incorrect.",offline:"Pas de connexion. Réessayez.",tell:"Écrire au client",f:{over_cap:"Cela dépasse la limite de personnes par heure.",closed_day:"Le bar est fermé ce jour-là.",outside_hours:"Cette heure est hors des horaires de réservation."},noCC:"Il manque l'indicatif du pays, WhatsApp ne peut pas s'ouvrir. Appelez ou vérifiez le numéro.",glang:"Langue du client",
   s:{confirmed:"Confirmée",pending:"À valider",declined:"Refusée",cancelled:"Annulée",arrived:"Arrivés",no_show:"Absents"},a:{confirmed:"Confirmer",declined:"Refuser",cancelled:"Annuler",arrived:"Arrivés",no_show:"Absents"}}
 };
 // What the guest reads, in the language they booked in. Opens WhatsApp with the text ready; staff press send.
@@ -89,7 +89,7 @@ function draw() {
     for (const s of NEXT[r.status]) { const b = el("button", "btn" + (s === NEXT[r.status][0] ? "" : " quiet"), T.a[s]); b.type = "button"; b.onclick = () => mark(r.id, s); acts.append(b); }
     if (r.phone && !r.wa) info.append(el("div", "hint", T.noCC));
     if (r.wa) { const g = G[r.lang] || G.en, a = el("a", "btn quiet", T.tell); a.target = "_blank"; a.rel = "noopener";
-      a.href = `https://wa.me/${r.wa}?text=${encodeURIComponent((g[r.status] || g.x)({ ...r, day: DAYFMT(r), guests: (GUESTS[r.lang] || GUESTS.en)(r.party) }))}`; acts.append(a); }
+      a.href = `https://wa.me/${r.wa}?text=${encodeURIComponent((g[r.status] || g.x)({ ...r, day: DAYFMT(r), time: r.lang === "es" || r.lang === "fr" ? r.time : new Date("2026-01-01T" + r.time + ":00Z").toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }), guests: (GUESTS[r.lang] || GUESTS.en)(r.party) }))}`; acts.append(a); }
     d.append(el("div", "t", r.time), info, acts); $("list").append(d);
   }
 }
@@ -108,19 +108,19 @@ async function mark(id, status) { const r = await save(`/api/reservations/${id}/
 // Over a limit: the server refuses once, staff decide, then it's sent again as a deliberate choice.
 async function save(path, body) {
   const r = await call(path, body, auth());
-  if (r.ok || !T.f[r.data.error]) return r;
-  return confirm(T.f[r.data.error]) ? call(path, { ...body, force: true }, auth()) : null;
+  if (r.ok || r.data.error !== "needs_ok") return r;
+  return confirm([...r.data.why.map((w) => T.f[w]), T.anyway].join(" ")) ? call(path, { ...body, force: true }, auth()) : null;
 }
 $("login").onsubmit = async (e) => {
   e.preventDefault();
   const r = await call("/api/login", { username: $("u").value, password: $("p").value }); $("p").value = "";
-  if (!r.ok) return say(r.status ? T.badLogin : T.offline);
+  if (!r.ok) return say(r.status === 429 ? T.wait15 : r.status ? T.badLogin : T.offline);
   tok = r.data.token; try { sessionStorage.setItem("ol_staff", tok); } catch (e) {} say(""); load();
 };
 $("add").onsubmit = async (e) => {
   e.preventDefault();
   $("addGo").disabled = true;
-  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value });
+  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value, once: crypto.randomUUID() });
   $("addGo").disabled = false;
   if (!r) return;
   say(r.ok ? "" : T.cantSave); if (r.ok) { $("add").reset(); load(); }
