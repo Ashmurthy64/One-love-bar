@@ -120,7 +120,7 @@ $("login").onsubmit = async (e) => {
 $("add").onsubmit = async (e) => {
   e.preventDefault();
   $("addGo").disabled = true;
-  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value, once: formId });
+  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value, once: formId + $("day").value });
   $("addGo").disabled = false;
   if (!r) return;
   say(r.ok ? "" : T.cantSave); if (r.ok) { $("add").reset(); formId = crypto.randomUUID(); load(); }
