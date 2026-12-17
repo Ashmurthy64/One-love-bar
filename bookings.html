@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookings · One Love staff</title>
+<meta name="description" content="Staff only">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/guest.css">
+<style>
+  .bk{display:grid; grid-template-columns:64px 1fr; gap:4px 12px; padding:14px 0; border-bottom:1px dashed var(--line)}
+  .bk:last-child{border:0}
+  .bk .t{font:600 18px "Fredoka",sans-serif; color:var(--rope)}
+  .bk .acts{grid-column:2; display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+  .bk .btn{min-height:44px; padding:9px 16px; font-size:14px}
+  .tag{font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:2px 10px; margin-left:6px; white-space:nowrap}
+  .off{opacity:.55}
+  .pend{background:var(--rope-soft); color:#4a2c0d; border-color:var(--rope)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><h1 data-t="title"></h1><p id="who"></p></header>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button>
+  </div>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <form class="card" id="login" hidden>
+    <h2 data-t="login"></h2>
+    <div class="field"><label for="u" data-t="user"></label><input id="u" autocomplete="username" autocapitalize="none"></div>
+    <div class="field"><label for="p" data-t="pass"></label><input id="p" type="password" autocomplete="current-password"></div>
+    <button class="btn" data-t="login"></button>
+  </form>
+  <div id="app" hidden>
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="btn quiet" id="prev" aria-label="-1">‹</button><input id="day" type="date"><button type="button" class="btn quiet" id="next" aria-label="+1">›</button></div>
+      <p id="sum" style="margin:0;font-weight:700"></p>
+      <div id="list"></div>
+    </div>
+    <form class="card" id="add">
+      <h2 data-t="add"></h2>
+      <div class="row"><div class="field"><label for="at" data-t="time"></label><input id="at" type="time" required></div><div class="field"><label for="ap" data-t="party"></label><input id="ap" type="number" inputmode="numeric" min="1" max="80" required></div></div>
+      <div class="row"><div class="field"><label for="an" data-t="name"></label><input id="an" maxlength="60" required></div><div class="field"><label for="aph" data-t="phoneOpt"></label><input id="aph" type="tel" maxlength="30"></div></div>
+      <div class="field"><label for="al" data-t="glang"></label><select id="al"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></div>
+      <div class="field"><label for="ano" data-t="notes"></label><input id="ano" maxlength="300"></div>
+      <button class="btn" id="addGo" data-t="save"></button>
+    </form>
+    <p style="text-align:center"><button type="button" class="btn quiet" id="out" data-t="logout"></button></p>
+  </div>
+</div>
+<script src="assets/guest.js"></script>
+<script>
+const D = {
+ en:{title:"Bookings",login:"Log in",user:"User",pass:"Password",add:"Add a phone or walk-in booking",time:"Time",party:"Guests",name:"Name",phoneOpt:"Phone (optional)",notes:"Note",save:"Add booking",logout:"Log out",none:"No bookings this day.",sum:(b,g,p)=>`${b} bookings, ${g} guests`+(p?`, ${p} waiting for your OK`:""),cantSave:"Couldn't save that. Check the fields and try again.",badLogin:"Wrong user or password.",offline:"Couldn't connect. Try again.",tell:"Message guest",f:{over_cap:"This goes over the hourly guest limit. Save it anyway?",closed_day:"The bar is closed that day. Save it anyway?",outside_hours:"That time is outside booking hours. Save it anyway?"},noCC:"No country code, so WhatsApp can't open. Call or check the number.",glang:"Guest's language",
+  s:{confirmed:"Confirmed",pending:"Needs your OK",declined:"Declined",cancelled:"Cancelled",arrived:"Arrived",no_show:"No-show"},a:{confirmed:"Confirm",declined:"Decline",cancelled:"Cancel",arrived:"Arrived",no_show:"No-show"}},
+ es:{title:"Reservas",login:"Entrar",user:"Usuario",pass:"Contraseña",add:"Añadir reserva por teléfono o en persona",time:"Hora",party:"Personas",name:"Nombre",phoneOpt:"Teléfono (opcional)",notes:"Nota",save:"Añadir reserva",logout:"Salir",none:"No hay reservas este día.",sum:(b,g,p)=>`${b} reservas, ${g} personas`+(p?`, ${p} por aprobar`:""),cantSave:"No se pudo guardar. Revisa los campos e intenta de nuevo.",badLogin:"Usuario o contraseña incorrectos.",offline:"No hay conexión. Intenta de nuevo.",tell:"Escribir al cliente",f:{over_cap:"Esto supera el límite de personas por hora. ¿Guardar de todos modos?",closed_day:"El bar está cerrado ese día. ¿Guardar de todos modos?",outside_hours:"Esa hora está fuera del horario de reservas. ¿Guardar de todos modos?"},noCC:"Falta el código de país y WhatsApp no puede abrirse. Llama o revisa el número.",glang:"Idioma del cliente",
+  s:{confirmed:"Confirmada",pending:"Por aprobar",declined:"Rechazada",cancelled:"Cancelada",arrived:"Llegó",no_show:"No vino"},a:{confirmed:"Confirmar",declined:"Rechazar",cancelled:"Cancelar",arrived:"Llegó",no_show:"No vino"}},
+ fr:{title:"Réservations",login:"Connexion",user:"Utilisateur",pass:"Mot de passe",add:"Ajouter une réservation par téléphone ou sur place",time:"Heure",party:"Personnes",name:"Nom",phoneOpt:"Téléphone (facultatif)",notes:"Note",save:"Ajouter",logout:"Déconnexion",none:"Aucune réservation ce jour.",sum:(b,g,p)=>`${b} réservations, ${g} personnes`+(p?`, ${p} à valider`:""),cantSave:"Impossible d'enregistrer. Vérifiez les champs et réessayez.",badLogin:"Utilisateur ou mot de passe incorrect.",offline:"Pas de connexion. Réessayez.",tell:"Écrire au client",f:{over_cap:"Cela dépasse la limite de personnes par heure. Enregistrer quand même ?",closed_day:"Le bar est fermé ce jour-là. Enregistrer quand même ?",outside_hours:"Cette heure est hors des horaires de réservation. Enregistrer quand même ?"},noCC:"Il manque l'indicatif du pays, WhatsApp ne peut pas s'ouvrir. Appelez ou vérifiez le numéro.",glang:"Langue du client",
+  s:{confirmed:"Confirmée",pending:"À valider",declined:"Refusée",cancelled:"Annulée",arrived:"Arrivés",no_show:"Absents"},a:{confirmed:"Confirmer",declined:"Refuser",cancelled:"Annuler",arrived:"Arrivés",no_show:"Absents"}}
+};
+// What the guest reads, in the language they booked in. Opens WhatsApp with the text ready; staff press send.
+const G = {
+ en:{confirmed:(b)=>`Hi ${b.name}, your table at One Love is confirmed: ${b.day} at ${b.time}, ${b.guests}. Booking ${b.code}. See you soon!`,declined:(b)=>`Hi ${b.name}, sorry, we can't take your group on ${b.day} at ${b.time}. Would another time work?`,x:(b)=>`Hi ${b.name}, this is One Love about your booking ${b.code} on ${b.day} at ${b.time}.`},
+ es:{confirmed:(b)=>`Hola ${b.name}, tu mesa en One Love está confirmada: ${b.day} a las ${b.time}, ${b.guests}. Reserva ${b.code}. ¡Te esperamos!`,declined:(b)=>`Hola ${b.name}, lo sentimos, no podemos recibir a tu grupo el ${b.day} a las ${b.time}. ¿Te sirve otra hora?`,x:(b)=>`Hola ${b.name}, te escribe One Love por tu reserva ${b.code} del ${b.day} a las ${b.time}.`},
+ fr:{confirmed:(b)=>`Bonjour ${b.name}, votre table chez One Love est confirmée : ${b.day} à ${b.time}, ${b.guests}. Réservation ${b.code}. À bientôt !`,declined:(b)=>`Bonjour ${b.name}, désolés, nous ne pouvons pas accueillir votre groupe le ${b.day} à ${b.time}. Une autre heure vous irait ?`,x:(b)=>`Bonjour ${b.name}, One Love au sujet de votre réservation ${b.code} du ${b.day} à ${b.time}.`}
+};
+const DAYFMT = (b) => new Date(b.day + "T12:00:00Z").toLocaleDateString(G[b.lang] ? b.lang : "en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const GUESTS = { en: (n) => n === 1 ? "1 guest" : n + " guests", es: (n) => n === 1 ? "1 persona" : n + " personas", fr: (n) => n === 1 ? "1 personne" : n + " personnes" };
+const NEXT = { pending:["confirmed","declined"], confirmed:["arrived","no_show","cancelled"], arrived:["confirmed"], no_show:["confirmed"], declined:["confirmed"], cancelled:["confirmed"] };
+let tok = null, rows = [], turn = 0, shown = null;
+try { tok = sessionStorage.getItem("ol_staff"); } catch (e) {}
+const auth = () => ({ headers: { Authorization: "Bearer " + tok } });
+const say = (t) => { $("msg").textContent = t; $("msg").hidden = !t; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+function view() { $("login").hidden = !!tok; $("app").hidden = !tok; }
+function draw() {
+  $("list").replaceChildren();
+  const on = rows.filter((r) => ["confirmed", "arrived"].includes(r.status)), pend = rows.filter((r) => r.status === "pending").length;
+  $("sum").textContent = rows.length ? T.sum(on.length, on.reduce((n, r) => n + r.party, 0), pend) : T.none;
+  for (const r of rows) {
+    const d = el("div", "bk" + (["cancelled", "declined", "no_show"].includes(r.status) ? " off" : ""));
+    const info = el("div"), who = el("div"); who.append(el("strong", "", `${r.party} · ${r.name}`), el("span", "tag" + (r.status === "pending" ? " pend" : ""), T.s[r.status]));
+    info.append(who, el("div", "hint", [r.phone, r.code].filter(Boolean).join(" · ")));
+    if (r.notes) info.append(el("div", "", r.notes));
+    const acts = el("div", "acts");
+    for (const s of NEXT[r.status]) { const b = el("button", "btn" + (s === NEXT[r.status][0] ? "" : " quiet"), T.a[s]); b.type = "button"; b.onclick = () => mark(r.id, s); acts.append(b); }
+    if (r.phone && !r.wa) info.append(el("div", "hint", T.noCC));
+    if (r.wa) { const g = G[r.lang] || G.en, a = el("a", "btn quiet", T.tell); a.target = "_blank"; a.rel = "noopener";
+      a.href = `https://wa.me/${r.wa}?text=${encodeURIComponent((g[r.status] || g.x)({ ...r, day: DAYFMT(r), guests: (GUESTS[r.lang] || GUESTS.en)(r.party) }))}`; acts.append(a); }
+    d.append(el("div", "t", r.time), info, acts); $("list").append(d);
+  }
+}
+async function load() {
+  if (!tok) return view();
+  const mine = ++turn, day = $("day").value;
+  if (!day) return;
+  if (day !== shown) { rows = []; $("list").replaceChildren(); $("sum").textContent = "…"; }
+  const r = await call("/api/reservations?from=" + day, null, auth());
+  if (mine !== turn) return;                       // an older answer arrived late
+  if (r.status === 401) { tok = null; return view(); }
+  if (!r.ok) return say(T.offline);
+  rows = r.data.bookings; shown = day; view(); draw();
+}
+async function mark(id, status) { const r = await save(`/api/reservations/${id}/status`, { status }); if (r) say(r.ok ? "" : T.cantSave); load(); }
+// Over a limit: the server refuses once, staff decide, then it's sent again as a deliberate choice.
+async function save(path, body) {
+  const r = await call(path, body, auth());
+  if (r.ok || !T.f[r.data.error]) return r;
+  return confirm(T.f[r.data.error]) ? call(path, { ...body, force: true }, auth()) : null;
+}
+$("login").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await call("/api/login", { username: $("u").value, password: $("p").value }); $("p").value = "";
+  if (!r.ok) return say(r.status ? T.badLogin : T.offline);
+  tok = r.data.token; try { sessionStorage.setItem("ol_staff", tok); } catch (e) {} say(""); load();
+};
+$("add").onsubmit = async (e) => {
+  e.preventDefault();
+  $("addGo").disabled = true;
+  const r = await save("/api/reservations", { date: $("day").value, time: $("at").value, party: $("ap").value, name: $("an").value, phone: $("aph").value, notes: $("ano").value, lang: $("al").value });
+  $("addGo").disabled = false;
+  if (!r) return;
+  say(r.ok ? "" : T.cantSave); if (r.ok) { $("add").reset(); load(); }
+};
+$("out").onclick = () => { tok = null; rows = []; shown = null; turn++; try { sessionStorage.removeItem("ol_staff"); } catch (e) {} draw(); view(); };
+$("day").value = barToday(); $("day").onchange = load;
+$("prev").onclick = () => { $("day").value = plusDays($("day").value, -1); load(); };
+$("next").onclick = () => { $("day").value = plusDays($("day").value, 1); load(); };
+startLang(D, draw); view(); load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
+</script>
+</body>
+</html>

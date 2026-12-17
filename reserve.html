@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve a table 🌴 One Love Bar, Las Terrenas</title>
+<meta name="description" content="Book a table at One Love Bar & Restaurant, Playa Ballenas, Las Terrenas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/guest.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="index.html" data-t="home">Home</a>
+    <a href="menu.html" data-t="menu">Menu</a>
+    <a href="visit.html" data-t="visit">Hours &amp; Visit</a>
+    <a href="reserve.html" class="active" aria-current="page" data-t="reserve">Reserve</a>
+    <a href="ask.html" data-t="ask">Ask us</a>
+  </nav>
+  <header class="brand">
+    <img class="logo" src="assets/logo.png" alt="One Love Bar logo">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+  </header>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <h2 data-t="book"></h2>
+    <div class="row">
+      <div class="field"><label for="party" data-t="party"></label><input id="party" type="number" inputmode="numeric" min="1" max="80" value="2" required></div>
+      <div class="field"><label for="date" data-t="date"></label><input id="date" type="date" required></div>
+    </div>
+    <div class="field">
+      <label id="timeLabel" data-t="time"></label>
+      <div class="slots" id="slots" role="group" aria-labelledby="timeLabel"></div>
+      <p class="hint" id="slotHint" aria-live="polite"></p>
+    </div>
+    <div class="row">
+      <div class="field"><label for="name" data-t="name"></label><input id="name" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="phone" data-t="phone"></label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 809 555 0100" required></div>
+    </div>
+    <div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" maxlength="300" data-tp="notesHint"></textarea></div>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="msg" id="err" role="alert" hidden></p>
+    <button class="btn wide" id="go"></button>
+    <p class="hint" data-t="keep"></p>
+  </form>
+
+  <div class="card" id="done" tabindex="-1" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneWhat" style="font-size:20px;margin:0 0 6px"></p>
+    <p id="doneCode" style="margin:0 0 14px"></p>
+    <p class="hint" id="doneNext" style="margin-bottom:18px"></p>
+    <button type="button" class="btn quiet" id="again" data-t="again"></button>
+  </div>
+
+  <details class="card">
+    <summary style="cursor:pointer;font-weight:700" data-t="cancelTitle"></summary>
+    <form id="cancel" style="margin-top:16px" novalidate>
+      <div class="row">
+        <div class="field"><label for="ccode" data-t="code"></label><input id="ccode" maxlength="12" placeholder="OL-" autocapitalize="characters"></div>
+        <div class="field"><label for="cphone" data-t="phone"></label><input id="cphone" type="tel" maxlength="30"></div>
+      </div>
+      <p class="msg" id="cmsg" role="status" hidden></p>
+      <button class="btn quiet" data-t="cancelGo"></button>
+    </form>
+  </details>
+</div>
+<footer>
+  One Love Bar &amp; Restaurant · Playa Ballenas, Las Terrenas<br>
+  <a href="tel:+18098381983">+1 (809) 838-1983</a> · <a href="https://one-love-bar-production.up.railway.app/privacy" data-t="privacy">Privacy</a>
+</footer>
+<script src="assets/guest.js"></script>
+<script>
+const D = {
+ en:{home:"Home",menu:"Menu",visit:"Hours & Visit",reserve:"Reserve",ask:"Ask us",privacy:"Privacy",name:"Name",phone:"Phone or WhatsApp",send:"Send",sending:"Sending…",title:"Reserve a table",sub:"Feet in the sand at Playa Ballenas",book:"Your table",party:"Guests",date:"Date",time:"Time",notes:"Anything we should know? (optional)",notesHint:"Birthday, high chair, allergies…",keep:"We only use your details for this booking. Our system deletes them 90 days after your visit. Our staff also see the booking in their WhatsApp group.",confirm:"Confirm booking",request:"Send request",again:"Make another booking",cancelTitle:"Cancel a booking",code:"Booking number",cancelGo:"Cancel my booking",cancelled:"Your booking is cancelled. Hope to see you another day.",
+  pick:"Pick a time.",big:"For groups this size our team confirms each request and contacts you.",noKitchen:"The kitchen is closed at this time. Drinks only.",none:"No times left that day. Please try another date.",fullHint:"Crossed-out times are full.",
+  okTitle:"You're booked",reqTitle:"Request received",guests:(n)=>n===1?"1 guest":n+" guests",number:"Booking number",okNext:"Keep this number. You need it to cancel. If you're running late, call us.",reqNext:"Not confirmed yet. Our team will contact you at the number you gave.",
+  e:{closed:"We're closed that day. Please pick another date.",past:"That date has passed.",too_far:"We take bookings up to 90 days ahead.",party:"Enter the number of guests.",party_too_big:"For a group this large, please call us.",date:"Pick a date.",time:"That time isn't available. Pick a time from the list.",full:"That time just filled up. Please pick another.",name:"Enter your name.",phone:"Enter a phone number we can reach you on.",phone_cc:"Add your country code, for example +1, +33 or +34.",too_many:"There are already several bookings with this number. Please call us.",slow_down:"Too many tries. Wait a while or call us.",not_found:"No upcoming booking matches that number and phone.",off:"Online booking isn't open right now. Please call us.",offline:"Couldn't connect. Check your internet and try again.",x:"Something went wrong. Please try again or call us."}},
+ es:{home:"Inicio",menu:"Menú",visit:"Horario y ubicación",reserve:"Reservar",ask:"Preguntas",privacy:"Privacidad",name:"Nombre",phone:"Teléfono o WhatsApp",send:"Enviar",sending:"Enviando…",title:"Reserva tu mesa",sub:"Con los pies en la arena en Playa Ballenas",book:"Tu mesa",party:"Personas",date:"Fecha",time:"Hora",notes:"¿Algo que debamos saber? (opcional)",notesHint:"Cumpleaños, silla para bebé, alergias…",keep:"Usamos tus datos solo para esta reserva. Nuestro sistema los borra 90 días después de tu visita. El equipo también ve la reserva en su grupo de WhatsApp.",confirm:"Confirmar reserva",request:"Enviar solicitud",again:"Hacer otra reserva",cancelTitle:"Cancelar una reserva",code:"Número de reserva",cancelGo:"Cancelar mi reserva",cancelled:"Tu reserva está cancelada. Esperamos verte otro día.",
+  pick:"Elige una hora.",big:"Para grupos de este tamaño, nuestro equipo confirma cada solicitud y te contacta.",noKitchen:"La cocina está cerrada a esa hora. Solo bebidas.",none:"No quedan horas ese día. Prueba otra fecha.",fullHint:"Las horas tachadas ya no están disponibles.",
+  okTitle:"Reserva confirmada",reqTitle:"Solicitud recibida",guests:(n)=>n===1?"1 persona":n+" personas",number:"Número de reserva",okNext:"Guarda este número. Lo necesitas para cancelar. Si vas a llegar tarde, llámanos.",reqNext:"Todavía no está confirmada. Nuestro equipo te contactará al número que diste.",
+  e:{closed:"Ese día estamos cerrados. Elige otra fecha.",past:"Esa fecha ya pasó.",too_far:"Aceptamos reservas con hasta 90 días de antelación.",party:"Indica cuántas personas son.",party_too_big:"Para un grupo tan grande, llámanos.",date:"Elige una fecha.",time:"Esa hora no está disponible. Elige una de la lista.",full:"Esa hora se acaba de llenar. Elige otra.",name:"Escribe tu nombre.",phone:"Escribe un teléfono donde podamos contactarte.",phone_cc:"Añade el código de tu país, por ejemplo +1, +33 o +34.",too_many:"Ya hay varias reservas con este número. Llámanos.",slow_down:"Demasiados intentos. Espera un rato o llámanos.",not_found:"No hay ninguna reserva próxima con ese número y teléfono.",off:"Las reservas en línea no están abiertas ahora. Llámanos.",offline:"No hay conexión. Revisa tu internet e intenta de nuevo.",x:"Algo salió mal. Intenta de nuevo o llámanos."}},
+ fr:{home:"Accueil",menu:"Menu",visit:"Horaires et accès",reserve:"Réserver",ask:"Questions",privacy:"Confidentialité",name:"Nom",phone:"Téléphone ou WhatsApp",send:"Envoyer",sending:"Envoi…",title:"Réserver une table",sub:"Les pieds dans le sable à Playa Ballenas",book:"Votre table",party:"Personnes",date:"Date",time:"Heure",notes:"Quelque chose à nous dire ? (facultatif)",notesHint:"Anniversaire, chaise haute, allergies…",keep:"Vos données servent uniquement à cette réservation. Notre système les efface 90 jours après votre visite. L'équipe voit aussi la réservation dans son groupe WhatsApp.",confirm:"Confirmer la réservation",request:"Envoyer la demande",again:"Faire une autre réservation",cancelTitle:"Annuler une réservation",code:"Numéro de réservation",cancelGo:"Annuler ma réservation",cancelled:"Votre réservation est annulée. À une prochaine fois.",
+  pick:"Choisissez une heure.",big:"Pour un groupe de cette taille, notre équipe confirme chaque demande et vous contacte.",noKitchen:"La cuisine est fermée à cette heure. Boissons uniquement.",none:"Plus de créneau disponible ce jour-là. Essayez une autre date.",fullHint:"Les heures barrées sont complètes.",
+  okTitle:"C'est réservé",reqTitle:"Demande reçue",guests:(n)=>n===1?"1 personne":n+" personnes",number:"Numéro de réservation",okNext:"Gardez ce numéro. Il sert à annuler. En cas de retard, appelez-nous.",reqNext:"Pas encore confirmée. Notre équipe vous contactera au numéro indiqué.",
+  e:{closed:"Nous sommes fermés ce jour-là. Choisissez une autre date.",past:"Cette date est passée.",too_far:"Nous prenons les réservations jusqu'à 90 jours à l'avance.",party:"Indiquez le nombre de personnes.",party_too_big:"Pour un groupe aussi grand, appelez-nous.",date:"Choisissez une date.",time:"Cette heure n'est pas disponible. Choisissez dans la liste.",full:"Ce créneau vient d'être complet. Choisissez-en un autre.",name:"Indiquez votre nom.",phone:"Indiquez un téléphone où vous joindre.",phone_cc:"Ajoutez l'indicatif de votre pays, par exemple +33, +1 ou +34.",too_many:"Il y a déjà plusieurs réservations avec ce numéro. Appelez-nous.",slow_down:"Trop d'essais. Patientez un peu ou appelez-nous.",not_found:"Aucune réservation à venir avec ce numéro et ce téléphone.",off:"La réservation en ligne n'est pas ouverte. Appelez-nous.",offline:"Pas de connexion. Vérifiez votre internet et réessayez.",x:"Un problème est survenu. Réessayez ou appelez-nous."}}
+};
+let slots = [], chosen = null, dayErr = null, autoMax = 8, turn = 0, last = null;
+const err = (c) => T.e[c] || T.e.x;
+const show = (el, text) => { el.textContent = text; el.hidden = !text; };
+
+function draw() {
+  const box = $("slots"); box.replaceChildren();
+  for (const s of slots) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = niceTime(s.time); b.disabled = s.state === "full";
+    b.setAttribute("aria-pressed", s.time === chosen);
+    b.onclick = () => { chosen = s.time; draw(); };
+    box.append(b);
+  }
+  const sel = slots.find((s) => s.time === chosen), big = Number($("party").value) > autoMax;
+  const hints = [];
+  if (dayErr) hints.push(err(dayErr));
+  else if (!slots.length) hints.push(T.none);
+  else {
+    if (!sel) hints.push(T.pick);
+    if (sel && !sel.kitchen) hints.push(T.noKitchen);
+    if (big) hints.push(T.big);
+    if (slots.some((s) => s.state === "full")) hints.push(T.fullHint);
+  }
+  $("slotHint").textContent = hints.join(" ");
+  $("go").textContent = big ? T.request : T.confirm;
+  if (last) drawDone();
+}
+
+async function load() {
+  const mine = ++turn, party = $("party").value, day = $("date").value;
+  if (!day || !party) return;
+  const r = await call(`/api/public/availability?date=${encodeURIComponent(day)}&party=${encodeURIComponent(party)}`);
+  if (mine !== turn) return;                       // an older answer arrived late
+  slots = r.ok ? r.data.slots : []; dayErr = r.ok ? null : (r.data.error || "x");
+  if (r.ok) autoMax = r.data.auto_max;
+  if (!slots.some((s) => s.time === chosen && s.state !== "full")) chosen = null;
+  draw();
+}
+
+function drawDone() {
+  const ok = last.status === "confirmed";
+  $("doneTitle").textContent = ok ? T.okTitle : T.reqTitle;
+  $("doneWhat").textContent = `${niceDay(last.day)}, ${niceTime(last.time)} · ${T.guests(last.party)}`;
+  $("doneCode").textContent = `${T.number}: ${last.code}`;
+  $("doneNext").textContent = ok ? T.okNext : T.reqNext;
+}
+
+$("party").oninput = $("date").onchange = load;
+$("form").onsubmit = async (e) => {
+  e.preventDefault(); show($("err"), "");
+  if ($("name").value.trim().length < 2) { show($("err"), err("name")); $("name").focus(); return; }
+  if ($("phone").value.replace(/\D/g, "").length < 7) { show($("err"), err("phone")); $("phone").focus(); return; }
+  if (!chosen) return show($("err"), dayErr ? err(dayErr) : T.pick);
+  $("go").disabled = true; $("go").textContent = T.sending;
+  const r = await call("/api/public/reservations", { date: $("date").value, time: chosen, party: $("party").value, name: $("name").value,
+    phone: $("phone").value, notes: $("notes").value, website: $("website").value, lang });
+  $("go").disabled = false;
+  if (r.ok) {
+    last = r.data.booking; drawDone(); $("form").hidden = true; $("done").hidden = false; $("done").focus(); scrollTo(0, 0);
+  } else { show($("err"), err(r.data.error)); if (r.data.error === "phone_cc") $("phone").focus(); await load(); }
+  draw();
+};
+$("again").onclick = () => { last = null; chosen = null; $("notes").value = ""; $("done").hidden = true; $("form").hidden = false; load(); };
+$("cancel").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await call("/api/public/reservations/cancel", { code: $("ccode").value, phone: $("cphone").value });
+  show($("cmsg"), r.ok ? T.cancelled : err(r.data.error)); if (r.ok) load();
+};
+const start = barToday();
+$("date").min = start; $("date").max = plusDays(start, 90); $("date").value = start;
+startLang(D, draw); load();
+</script>
+</body>
+</html>

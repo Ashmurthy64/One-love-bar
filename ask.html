@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask us 🌴 One Love Bar, Las Terrenas</title>
+<meta name="description" content="Questions about One Love Bar? Hours, menu, location, events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/guest.css">
+<style>
+  #chat{display:flex; flex-direction:column; gap:10px; min-height:220px; max-height:52vh; overflow-y:auto; margin-bottom:14px}
+  .b{max-width:85%; padding:10px 14px; border-radius:14px; background:var(--sand); white-space:pre-wrap; overflow-wrap:anywhere}
+  .b.me{align-self:flex-end; background:#147A91; color:#fff}
+  .b .btn{margin-top:10px; padding:10px 18px; min-height:44px; font-size:15px; display:block; width:max-content}
+  .ask{display:flex; gap:8px}
+  .ideas{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+  .ideas button{border:1px solid var(--line); background:none; color:var(--ink); border-radius:999px; min-height:44px; padding:8px 14px; font:15px "Karla",sans-serif; cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="index.html" data-t="home">Home</a>
+    <a href="menu.html" data-t="menu">Menu</a>
+    <a href="visit.html" data-t="visit">Hours &amp; Visit</a>
+    <a href="reserve.html" data-t="reserve">Reserve</a>
+    <a href="ask.html" class="active" aria-current="page" data-t="ask">Ask us</a>
+  </nav>
+  <header class="brand">
+    <img class="logo" src="assets/logo.png" alt="One Love Bar logo">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+  </header>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button>
+  </div>
+
+  <div class="card">
+    <h2 data-t="chatTitle"></h2>
+    <div id="chat" role="log" aria-live="polite"></div>
+    <div class="ideas" id="ideas"></div>
+    <form class="ask" id="form">
+      <input id="q" maxlength="500" autocomplete="off" data-tp="ph" aria-labelledby="qLabel"><span id="qLabel" class="hp" data-t="ph"></span>
+      <button class="btn" id="go" data-t="send"></button>
+    </form>
+    <p class="hint" data-t="note"></p>
+  </div>
+
+  <form class="card" id="contact" novalidate>
+    <h2 data-t="cTitle"></h2>
+    <p class="hint" style="margin:0 0 16px" data-t="cSub"></p>
+    <div class="row">
+      <div class="field"><label for="name" data-t="name"></label><input id="name" autocomplete="name" maxlength="60"></div>
+      <div class="field"><label for="phone" data-t="phone"></label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 809 555 0100"></div>
+    </div>
+    <div class="field"><label for="message" data-t="message"></label><textarea id="message" maxlength="500"></textarea></div>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="msg" id="cmsg" role="status" hidden></p>
+    <button class="btn" id="cgo" data-t="send"></button>
+  </form>
+</div>
+<footer>
+  One Love Bar &amp; Restaurant · Playa Ballenas, Las Terrenas<br>
+  <a href="tel:+18098381983">+1 (809) 838-1983</a> · <a href="https://one-love-bar-production.up.railway.app/privacy" data-t="privacy">Privacy</a>
+</footer>
+<script src="assets/guest.js"></script>
+<script>
+const D = {
+ en:{home:"Home",menu:"Menu",visit:"Hours & Visit",reserve:"Reserve",ask:"Ask us",privacy:"Privacy",name:"Name",phone:"Phone or WhatsApp",send:"Send",sending:"Sending…",title:"Ask us",sub:"Hours, menu, location, events",chatTitle:"Quick answers",ph:"Type your question",note:"This is an automated assistant and it can make mistakes. Please don't share card or ID numbers.",hello:"Hi! I'm One Love's automated assistant. Ask me about our hours, menu or how to find us.",
+  ideas:["Are you open today?","What's on the Garage Bar menu?","Do you have vegetarian dishes?"],book:"Reserve a table",person:"Message our team",cTitle:"Message our team",cSub:"For private events, feedback or anything the assistant can't answer. We'll get back to you by phone or WhatsApp.",message:"Message",sent:"Thanks! Your message is on its way to our team.",
+  e:{slow_down:"That's a lot of questions at once. Please wait a few minutes or call us.",bot_down:"I can't answer right now. Please message our team below or call us.",off:"This isn't open right now. Please call us.",offline:"Couldn't connect. Check your internet and try again.",name:"Enter your name.",phone:"Enter a phone number we can reach you on.",phone_cc:"Add your country code, for example +1, +33 or +34.",message:"Write your message.",x:"Something went wrong. Please try again or call us."}},
+ es:{home:"Inicio",menu:"Menú",visit:"Horario y ubicación",reserve:"Reservar",ask:"Preguntas",privacy:"Privacidad",name:"Nombre",phone:"Teléfono o WhatsApp",send:"Enviar",sending:"Enviando…",title:"Pregúntanos",sub:"Horario, menú, ubicación, eventos",chatTitle:"Respuestas rápidas",ph:"Escribe tu pregunta",note:"Es un asistente automático y puede equivocarse. No compartas números de tarjeta ni de identidad.",hello:"¡Hola! Soy el asistente automático de One Love. Pregúntame por el horario, el menú o cómo llegar.",
+  ideas:["¿Están abiertos hoy?","¿Qué hay en el menú de Garage Bar?","¿Tienen platos vegetarianos?"],book:"Reservar mesa",person:"Escribir al equipo",cTitle:"Escribe a nuestro equipo",cSub:"Para eventos privados, comentarios o lo que el asistente no pueda responder. Te contactamos por teléfono o WhatsApp.",message:"Mensaje",sent:"¡Gracias! Tu mensaje va en camino a nuestro equipo.",
+  e:{slow_down:"Son muchas preguntas seguidas. Espera unos minutos o llámanos.",bot_down:"Ahora no puedo responder. Escribe a nuestro equipo abajo o llámanos.",off:"Esto no está abierto ahora. Llámanos.",offline:"No hay conexión. Revisa tu internet e intenta de nuevo.",name:"Escribe tu nombre.",phone:"Escribe un teléfono donde podamos contactarte.",phone_cc:"Añade el código de tu país, por ejemplo +1, +33 o +34.",message:"Escribe tu mensaje.",x:"Algo salió mal. Intenta de nuevo o llámanos."}},
+ fr:{home:"Accueil",menu:"Menu",visit:"Horaires et accès",reserve:"Réserver",ask:"Questions",privacy:"Confidentialité",name:"Nom",phone:"Téléphone ou WhatsApp",send:"Envoyer",sending:"Envoi…",title:"Posez vos questions",sub:"Horaires, menu, accès, événements",chatTitle:"Réponses rapides",ph:"Écrivez votre question",note:"C'est un assistant automatique et il peut se tromper. Ne partagez pas de numéro de carte ni d'identité.",hello:"Bonjour ! Je suis l'assistant automatique de One Love. Demandez-moi les horaires, le menu ou comment venir.",
+  ideas:["Êtes-vous ouverts aujourd'hui ?","Qu'y a-t-il au menu du Garage Bar ?","Avez-vous des plats végétariens ?"],book:"Réserver une table",person:"Écrire à l'équipe",cTitle:"Écrivez à notre équipe",cSub:"Pour un événement privé, un avis ou ce que l'assistant ne sait pas. Nous vous répondons par téléphone ou WhatsApp.",message:"Message",sent:"Merci ! Votre message part vers notre équipe.",
+  e:{slow_down:"Beaucoup de questions d'un coup. Patientez quelques minutes ou appelez-nous.",bot_down:"Je ne peux pas répondre pour le moment. Écrivez à notre équipe ci-dessous ou appelez-nous.",off:"Ce service n'est pas ouvert. Appelez-nous.",offline:"Pas de connexion. Vérifiez votre internet et réessayez.",name:"Indiquez votre nom.",phone:"Indiquez un téléphone où vous joindre.",phone_cc:"Ajoutez l'indicatif de votre pays, par exemple +33, +1 ou +34.",message:"Écrivez votre message.",x:"Un problème est survenu. Réessayez ou appelez-nous."}}
+};
+const turns = []; let busy = false;
+const err = (c) => T.e[c] || T.e.x;
+
+function bubble(role, text) {
+  const b = document.createElement("div");
+  b.className = "b" + (role === "user" ? " me" : ""); b.textContent = text;   // textContent: nothing in a reply can run
+  $("chat").append(b); $("chat").scrollTop = $("chat").scrollHeight;
+  return b;
+}
+function action(b, kind) {
+  if (kind === "none") return;
+  const a = document.createElement(kind === "reserve" ? "a" : "button");
+  a.className = "btn"; a.textContent = kind === "reserve" ? T.book : T.person;
+  if (kind === "reserve") a.href = "reserve.html?lang=" + lang;
+  else a.onclick = () => {
+    const mine = turns.filter((t) => t.role === "user").pop();
+    if (!$("message").value && mine) $("message").value = mine.text;
+    $("contact").scrollIntoView({ behavior: "smooth" }); $("name").focus({ preventScroll: true });
+  };
+  b.append(a); $("chat").scrollTop = $("chat").scrollHeight;
+}
+async function ask(q) {
+  q = q.trim(); if (!q || busy) return;
+  busy = true; $("go").disabled = true; $("ideas").hidden = true; $("q").value = "";
+  bubble("user", q); turns.push({ role: "user", text: q });
+  const wait = bubble("assistant", "…");
+  const r = await call("/api/public/ask", { messages: turns.slice(-9) });
+  if (r.ok) { wait.textContent = r.data.reply; turns.push({ role: "assistant", text: r.data.reply }); action(wait, r.data.action); }
+  else { turns.pop(); wait.textContent = err(r.data.error); }
+  $("chat").scrollTop = $("chat").scrollHeight;
+  busy = false; $("go").disabled = false; $("q").focus();
+}
+$("form").onsubmit = (e) => { e.preventDefault(); ask($("q").value); };
+$("contact").onsubmit = async (e) => {
+  e.preventDefault(); $("cgo").disabled = true;
+  const r = await call("/api/public/contact", { name: $("name").value, phone: $("phone").value, message: $("message").value, website: $("website").value });
+  $("cgo").disabled = false; $("cmsg").hidden = false; $("cmsg").textContent = r.ok ? T.sent : err(r.data.error);
+  if (r.ok) $("message").value = "";
+};
+startLang(D, () => {
+  if (!turns.length) { $("chat").replaceChildren(); bubble("assistant", T.hello); }
+  $("ideas").replaceChildren(...T.ideas.map((t) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t); return b; }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+  :root{
+    --sand:#F6EEDC; --paper:#FFFDF8; --ink:#0F2A31; --ink-soft:#4C6169;
+    --line:#E4D9C2; --teal:#1F9BB8; --teal-deep:#0E5F73; --rope:#B87333;
+    --rope-soft:#E7C79B; --gold:#F0B54A; --good:#2E8B57;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --sand:#0F2A31; --paper:#12333B; --ink:#EAF4F6; --ink-soft:#A9C3CA;
+      --line:#2A5561; --teal:#4CC3DE; --teal-deep:#0B4654; --rope:#D39A5A; --rope-soft:#6B4A2A; --gold:#F6C56A; --good:#6FCF97;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --sand:#0F2A31; --paper:#12333B; --ink:#EAF4F6; --ink-soft:#A9C3CA;
+    --line:#2A5561; --teal:#4CC3DE; --teal-deep:#0B4654; --rope:#D39A5A; --rope-soft:#6B4A2A; --gold:#F6C56A; --good:#6FCF97;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--sand); color:var(--ink);
+    font-family:"Karla","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.5;
+    padding-inline:16px; padding-block:24px 60px;
+  }
+  .wrap{max-width:760px; margin:0 auto}
+  nav.top{display:flex; justify-content:center; gap:22px; margin-bottom:22px; flex-wrap:wrap}
+  nav.top a{color:var(--ink-soft); text-decoration:none; font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase}
+  nav.top a.active, nav.top a:hover{color:var(--teal-deep)}
+  header.brand{text-align:center; margin-bottom:28px}
+  header.brand img.logo{height:96px; width:auto; margin:0 auto 10px}
+  header.brand h1{
+    font-family:"Fredoka","Karla",sans-serif; font-weight:700; font-size:clamp(30px,5vw,44px);
+    line-height:1.05; margin:0 0 6px; color:var(--teal-deep); letter-spacing:.01em;
+  }
+  header.brand p{margin:0; color:var(--ink-soft)}
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:22px 24px; margin-bottom:20px; box-shadow:0 6px 20px rgba(15,42,49,.06);
+  }
+  .card h2{
+    font-family:"Fredoka",sans-serif; font-weight:600; font-size:12px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--rope); margin:0 0 14px; border-bottom:2px solid var(--rope-soft); padding-bottom:8px;
+  }
+
+
+  .langs{display:flex; justify-content:center; gap:6px; margin:-8px 0 20px}
+  .langs button{border:1px solid var(--line); background:none; color:var(--ink-soft); border-radius:999px; padding:8px 14px; font:700 13px "Karla",sans-serif; cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--teal-deep); border-color:var(--teal-deep); color:#fff}
+  label{display:block; font-weight:700; font-size:14px; margin:0 0 6px}
+  .field{margin-bottom:16px}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:460px){ .row{grid-template-columns:1fr; gap:0} }
+  input,textarea,select{width:100%; min-height:46px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--sand); color:var(--ink); font:16px "Karla",sans-serif}
+  textarea{min-height:76px; resize:vertical}
+  :is(input,textarea,select,button,a):focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .btn{display:inline-block; min-height:48px; padding:12px 24px; border:0; border-radius:999px; background:#147A91; color:#fff; font:600 16px "Fredoka",sans-serif; text-decoration:none; text-align:center; cursor:pointer}
+  .btn.wide{width:100%}
+  .btn.quiet{background:none; color:var(--ink); border:1px solid var(--line)}
+  .btn:disabled{opacity:.5; cursor:default}
+  .slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px}
+  .slots button{min-height:46px; border:1px solid var(--line); border-radius:10px; background:var(--sand); color:var(--ink); font:600 15px "Fredoka",sans-serif; cursor:pointer}
+  .slots button[aria-pressed="true"]{background:#147A91; border-color:#147A91; color:#fff}
+  .slots button:disabled{opacity:.45; text-decoration:line-through; cursor:default}
+  .hint{color:var(--ink-soft); font-size:14px; margin:8px 0 0}
+  .msg{border-left:4px solid var(--rope); background:var(--sand); border-radius:8px; padding:10px 14px; margin:0 0 16px}
+  .hp{position:absolute; left:-9999px}
+  [hidden]{display:none!important}
+  @media (prefers-color-scheme: dark){
+    header.brand h1, nav.top a.active, nav.top a:hover, footer a{color:var(--teal)}
+  }
