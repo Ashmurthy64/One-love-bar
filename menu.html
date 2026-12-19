@@ -53,6 +53,10 @@
   }
   .tabs button.active{background:var(--teal); border-color:var(--teal); color:#fff}
 
+  .gb-intro{text-align:center; max-width:640px; margin:0 auto 20px}
+  .gb-intro h2{margin:0 0 8px}
+  .gb-intro p{margin:4px 0}
+  .card-foot{font-size:.85em; opacity:.8; margin:10px 0 0}
   section.panel{display:none}
   section.panel.active{display:block}
 
@@ -103,6 +107,7 @@
   <div class="tabs">
     <button data-panel="food" class="active">Food · Comida</button>
     <button data-panel="drinks">Drinks · Bebidas</button>
+    <button data-panel="garage">Garage Bar</button>
   </div>
 
   <section id="food" class="panel active">
@@ -136,6 +141,181 @@
         <div><span class="name">Bacon Cheeseburger</span><span class="desc">5oz burger with cheese, bacon, tomato, onion and lettuce. Served with french fries.</span></div>
         <div class="price">RD$650</div>
       </div>
+    </div>
+    <div class="note">18% tax and 10% service are not included in prices</div>
+  </section>
+
+  <section id="garage" class="panel">
+    <div class="gb-intro">
+      <h2>The Garage Bar at One Love</h2>
+      <p>Jared's Garage Bar is back, now in our kitchen at Playa Las Ballenas. Famous apps, fresh pasta, fresh fish and steakhouse plates.</p>
+      <p class="gb-hours">Served: <strong>[HOURS - waiting on Vincent]</strong></p>
+    </div>
+    <div class="grid-2">
+    <div class="card">
+      <h2>Famous Apps · Picaderas</h2>
+      <div class="item">
+        <div><span class="name">Nachos</span><span class="desc">House-made cheese sauce, jalapeños, black olives, onion, tomato, peppers and cilantro. Sour cream and house-made guacamole. Add chicken, filet mignon or shrimp +RD$250.</span></div>
+        <div class="price">RD$550</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Wings · Alitas (8)</span><span class="desc">Coconut Habanero, Garlic Parmesan, Guava Rum BBQ or Jalapeño-Tequila Lime. With Ranch or Blue Cheese.</span></div>
+        <div class="price">RD$550</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Boom Boom Shrimp · Camarones</span><span class="desc">Lightly fried shrimp, drizzled with our famous Boom Boom sauce.</span></div>
+        <div class="price">RD$500</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Lobster Gyros · Gyros de langosta</span><span class="desc">Fresh local lobster, finely diced peppers, onions, tomatoes and house-made tzatziki.</span></div>
+        <div class="price">RD$795</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Dirty Shrimp · Camarones sazonados</span><span class="desc">Peel-and-eat shrimp, sautéed and dusted with our house seasonings. Per pound.</span></div>
+        <div class="price">RD$750</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Skins Skins Skins</span><span class="desc">Potato skins with house-made cheese sauce, bacon and chives. Served with sour cream.</span></div>
+        <div class="price">RD$395</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Disco Fries</span><span class="desc">Fries with melted mozzarella and brown gravy.</span></div>
+        <div class="price">RD$325</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Onion Rings · Aros de cebolla</span><span class="desc">Made fresh in our house batter.</span></div>
+        <div class="price">RD$300</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Bruschetta</span><span class="desc">Classic tomato or mango and tomato.</span></div>
+        <div class="price">RD$350</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Crostini</span><span class="desc">Filet mignon on toast with house-made garlic horseradish aioli.</span></div>
+        <div class="price">RD$460</div>
+      </div>
+      <div class="item">
+        <div><span class="name">House Salad · Ensalada de la casa</span><span class="desc">Add chicken, filet mignon or shrimp +RD$200.</span></div>
+        <div class="price">RD$350</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Fresh Pasta · Pasta fresca</h2>
+      <div class="item">
+        <div><span class="name">Marinara</span><span class="desc">Italian plum tomatoes, fresh basil and olive oil.</span></div>
+        <div class="price">RD$350</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Fra Diavolo</span><span class="desc">Spicy version of our house-made marinara.</span></div>
+        <div class="price">RD$400</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Vodka</span><span class="desc">House marinara, cream and vodka reduction.</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Oil and Garlic · Aceite y ajo</span><span class="desc">Olive oil, garlic and parsley.</span></div>
+        <div class="price">RD$350</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Scampi</span><span class="desc">Olive oil, fresh garlic, butter and white wine.</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">White Clam · Almejas</span><span class="desc">Olive oil, fresh garlic, butter and clams.</span></div>
+        <div class="price">RD$595</div>
+      </div>
+      <p class="card-foot">Fettuccine, capellini or tortellini. Add chicken +RD$150, shrimp or filet mignon +RD$250. Sauces made fresh per order.</p>
+    </div>
+    <div class="card">
+      <h2>Sandwiches · Sándwiches</h2>
+      <div class="item">
+        <div><span class="name">Chicken Parm</span><span class="desc">Sandwich, or as an entrée with a side of pasta.</span></div>
+        <div class="price">RD$500</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Eggplant Parm</span><span class="desc">Sandwich, or as an entrée with a side of pasta.</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Sausage &amp; Peppers</span><span class="desc">Sausage with peppers and onions.</span></div>
+        <div class="price">RD$550</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Steak Sandwich</span><span class="desc">Filet mignon, house-made cheese sauce, peppers and onions.</span></div>
+        <div class="price">RD$600</div>
+      </div>
+      <div class="item">
+        <div><span class="name">The Fresh Catch</span><span class="desc">Fried in our house batter, lettuce, tomato and house-made tartar sauce.</span></div>
+        <div class="price">RD$550</div>
+      </div>
+      <p class="card-foot">All sandwiches served with fries.</p>
+    </div>
+    <div class="card">
+      <h2>Fresh Fish · Pescado fresco</h2>
+      <div class="item">
+        <div><span class="name">Red Snapper · Chillo</span><span class="desc">Grilled, baked or pan-seared, with fresh vegetables and sautéed potatoes. Italian salsa verde or white wine butter.</span></div>
+        <div class="price">RD$1,200</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Dorado</span><span class="desc">Grilled, baked or pan-seared, with fresh vegetables and sautéed potatoes. Mango butter wine or lemon tomato caper.</span></div>
+        <div class="price">RD$800</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Fish &amp; Chips</span><span class="desc">Fresh dorado in our house batter, house-made tartar sauce and fries.</span></div>
+        <div class="price">RD$600</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Steakhouse · Carnes</h2>
+      <div class="item">
+        <div><span class="name">Filet Mignon 10oz</span><span class="desc">Imported, grilled to your liking, with fresh vegetables and sautéed potatoes.</span></div>
+        <div class="price">RD$1,075</div>
+      </div>
+      <div class="item">
+        <div><span class="name">NY Strip</span><span class="desc">Imported, grilled to your liking, with fresh vegetables and sautéed potatoes.</span></div>
+        <div class="price">RD$1,800</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Ribs · Costillas</span><span class="desc">Center-cut, dry-rubbed and slow-cooked. House BBQ sauce, vegetables and potatoes or fries.</span></div>
+        <div class="price">RD$975</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Signature Steakhouse Burger</span><span class="desc">Arugula, tomato, crispy bacon, fried onions, fried jalapeños and house-made cheese sauce. With fries.</span></div>
+        <div class="price">RD$700</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Frozen Drinks · Frozen</h2>
+      <div class="item">
+        <div><span class="name">Sorpresa Dominica</span></div>
+        <div class="price">RD$350</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Tequila Surprise</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Blue Paradise</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">The Lagoon</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Hard Water</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Woo Woo</span></div>
+        <div class="price">RD$450</div>
+      </div>
+      <div class="item">
+        <div><span class="name">Lava Flow</span></div>
+        <div class="price">RD$450</div>
+      </div>
+    </div>
     </div>
     <div class="note">18% tax and 10% service are not included in prices</div>
   </section>
@@ -231,6 +411,10 @@
     btn.classList.add('active');
     document.getElementById(btn.dataset.panel).classList.add('active');
   }));
+  // menu.html#garage (or #drinks) opens that tab
+  const want = location.hash.slice(1);
+  const t = [...tabs].find(b => b.dataset.panel === want);
+  if (t) t.click();
 </script>
 
 </body>
