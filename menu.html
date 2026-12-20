@@ -56,6 +56,11 @@
   .gb-intro{text-align:center; max-width:640px; margin:0 auto 20px}
   .gb-intro h2{margin:0 0 8px}
   .gb-intro p{margin:4px 0}
+  .gb-photos{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:0 0 24px}
+  @media (max-width:900px){ .gb-photos{grid-template-columns:repeat(3,1fr)} }
+  .gb-photos figure{margin:0}
+  .gb-photos img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; display:block}
+  .gb-photos figcaption{font-size:.8em; text-align:center; margin-top:4px; opacity:.8}
   .card-foot{font-size:.85em; opacity:.8; margin:10px 0 0}
   section.panel{display:none}
   section.panel.active{display:block}
@@ -150,6 +155,14 @@
       <h2>The Garage Bar at One Love</h2>
       <p>Jared's Garage Bar is back, now in our kitchen at Playa Ballenas. Famous apps, fresh pasta, fresh fish and steakhouse plates.</p>
       <p class="gb-hours">Served: <strong>[HOURS - waiting on Vincent]</strong></p>
+    </div>
+    <div class="gb-photos">
+      <figure><img src="images/garage/burger.jpg" alt="Signature Steakhouse Burger with fries" loading="lazy"><figcaption>Steakhouse Burger</figcaption></figure>
+      <figure><img src="images/garage/steak.jpg" alt="Filet mignon with sautéed potatoes and vegetables" loading="lazy"><figcaption>Filet Mignon</figcaption></figure>
+      <figure><img src="images/garage/ribs.jpg" alt="BBQ ribs with fries" loading="lazy"><figcaption>Ribs</figcaption></figure>
+      <figure><img src="images/garage/wings.jpg" alt="Wings with dipping sauce" loading="lazy"><figcaption>Wings</figcaption></figure>
+      <figure><img src="images/garage/nachos.jpg" alt="Nachos" loading="lazy"><figcaption>Nachos</figcaption></figure>
+      <figure><img src="images/garage/frozen.jpg" alt="Frozen drinks" loading="lazy"><figcaption>Frozen drinks</figcaption></figure>
     </div>
     <div class="grid-2">
     <div class="card">
